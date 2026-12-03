@@ -21,6 +21,8 @@
 
 # العربية
 
+<div dir="rtl">
+
 يزيل أو يعطّل تطبيقات النظام المثبّتة مسبقاً للمستخدم الحالي، بدون روت، عبر [Shizuku](https://shizuku.rikka.app/). يوزَّع من GitHub وليس من Google Play.
 
 ## المميزات
@@ -115,6 +117,9 @@ cd mi5g-debloat
 رخصة MIT — انظر [LICENSE](LICENSE). حقوق © 2026 @midroid5G.
 
 ---
+
+
+</div>
 
 # English
 
