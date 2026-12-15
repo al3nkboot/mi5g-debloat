@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.BorderStroke
@@ -80,6 +81,7 @@ import java.util.Date
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent { DebloatTheme { MainScreen() } }
     }
@@ -220,21 +222,23 @@ private fun HomeScreen(vm: MainViewModel) {
             )
         },
         bottomBar = {
-            when (vm.homeTab) {
-                HomeTab.INSTALLED -> Button(
-                    onClick = vm::askRemove,
-                    enabled = vm.state == ShizukuState.READY && vm.selected.isNotEmpty() && !vm.busy,
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                ) {
-                    Text(stringResource(R.string.remove_selected, vm.selected.size))
-                }
-                HomeTab.UNINSTALLED -> {
-                    val pending = vm.logEntries.count { !it.restored }
-                    Button(
-                        onClick = vm::restoreAll,
-                        enabled = vm.state == ShizukuState.READY && pending > 0 && !vm.busy,
+            Column(Modifier.navigationBarsPadding()) {
+                when (vm.homeTab) {
+                    HomeTab.INSTALLED -> Button(
+                        onClick = vm::askRemove,
+                        enabled = vm.state == ShizukuState.READY && vm.selected.isNotEmpty() && !vm.busy,
                         modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    ) { Text(stringResource(R.string.restore_all)) }
+                    ) {
+                        Text(stringResource(R.string.remove_selected, vm.selected.size))
+                    }
+                    HomeTab.UNINSTALLED -> {
+                        val pending = vm.logEntries.count { !it.restored }
+                        Button(
+                            onClick = vm::restoreAll,
+                            enabled = vm.state == ShizukuState.READY && pending > 0 && !vm.busy,
+                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        ) { Text(stringResource(R.string.restore_all)) }
+                    }
                 }
             }
         },
@@ -648,6 +652,7 @@ private fun SettingsScreen(vm: MainViewModel) {
         TopAppBar(
             title = { Text(stringResource(R.string.settings)) },
             navigationIcon = { TextButton(onClick = vm::showHome) { Text(stringResource(R.string.back)) } },
+            windowInsets = WindowInsets(0, 0, 0, 0),
         )
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(
@@ -680,6 +685,7 @@ private fun AboutScreen(vm: MainViewModel) {
         TopAppBar(
             title = { Text(stringResource(R.string.nav_about)) },
             navigationIcon = { TextButton(onClick = vm::showHome) { Text(stringResource(R.string.back)) } },
+            windowInsets = WindowInsets(0, 0, 0, 0),
         )
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.about_version, version))

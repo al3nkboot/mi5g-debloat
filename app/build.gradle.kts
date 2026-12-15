@@ -26,12 +26,12 @@ val signingProps: Properties? = listOfNotNull(
 
 android {
     namespace = "com.midroid.debloat"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.midroid.debloat"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 8
         versionName = "0.2.2"
     }
