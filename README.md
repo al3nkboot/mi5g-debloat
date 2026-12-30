@@ -8,10 +8,13 @@
 <p align="center">
   <a href="https://github.com/al3nkboot/mi5g-debloat/releases/latest"><img src="https://img.shields.io/github/v/release/al3nkboot/mi5g-debloat" alt="Latest release"></a>
   <a href="https://github.com/al3nkboot/mi5g-debloat/releases"><img src="https://img.shields.io/github/downloads/al3nkboot/mi5g-debloat/total" alt="Downloads"></a>
+  <a href="https://github.com/al3nkboot/mi5g-debloat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/al3nkboot/mi5g-debloat/ci.yml?label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/al3nkboot/mi5g-debloat" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/minSdk-26-blue" alt="minSdk 26">
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
   <a href="https://shizuku.rikka.app/"><img src="https://img.shields.io/badge/Shizuku-no%20root-2E7D32" alt="Shizuku, no root"></a>
+  <a href="https://paypal.me/Midroid5G"><img src="https://img.shields.io/badge/PayPal-Midroid5G-00457C?logo=paypal&logoColor=white" alt="PayPal Support"></a>
+  <a href="https://x.com/midroid5G"><img src="https://img.shields.io/badge/X-%40midroid5G-000000?logo=x&logoColor=white" alt="X @midroid5G"></a>
 </p>
 
 <p align="center">
@@ -50,6 +53,8 @@
 ## التنزيل
 
 [تنزيل أحدث إصدار (APK)](https://github.com/al3nkboot/mi5g-debloat/releases/latest)
+
+الإصدار الحالي: 0.2.2
 
 يتطلب أندرويد 8.0 (API 26) أو أحدث، وShizuku قيد التشغيل مع منح الإذن للتطبيق.
 
@@ -150,6 +155,8 @@ From **0.2.0** on a real Realme 15 5G.
 ## Download
 
 [Download the latest APK](https://github.com/al3nkboot/mi5g-debloat/releases/latest)
+
+Current version: 0.2.2
 
 Requires Android 8.0 (API 26) or newer, and Shizuku running with permission granted to this app.
 
